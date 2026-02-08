@@ -1,0 +1,130 @@
+.content {
+  background-color: #fff;
+  padding: dpx(50) dpx(50);
+  border-radius: dpx(20);
+  box-shadow: 0 dpx(5) dpx(20) dpx(5) #00000050;
+  @include flex-vert-center-all;
+  gap: dpx(25);
+
+  h1 {
+    position: relative;
+    @include flex-center;
+    font-size: 1.5em;
+
+    &::before,
+    &::after {
+      content: '';
+      background: url(../../../public/images/1f648.png);
+      width: dpx(40);
+      height: dpx(40);
+      background-size: contain;
+      display: block;
+
+    }
+
+    &::before {
+      animation: myAnim 2s ease-in-out 0s infinite;
+
+      @keyframes myAnim {
+
+        0%,
+        100% {
+          transform: translateX(dpx(-2)) rotate(-1.8deg);
+        }
+
+        25% {
+          transform: translateX(dpx(3)) rotate(3.6deg);
+        }
+
+        50% {
+          transform: translateX(dpx(-3)) rotate(-4.2deg);
+        }
+
+        75% {
+          transform: translateX(dpx(3)) rotate(3deg);
+        }
+      }
+    }
+
+    &::after {
+      animation: myAnim2 2s ease-in-out 0s infinite;
+
+      @keyframes myAnim2 {
+
+        0%,
+        100% {
+          transform: translateX(dpx(2)) rotate(1.8deg);
+        }
+
+        25% {
+          transform: translateX(dpx(-3)) rotate(-3.6deg);
+        }
+
+        50% {
+          transform: translateX(dpx(3)) rotate(4.2deg);
+        }
+
+        75% {
+          transform: translateX(dpx(-3)) rotate(-3deg);
+        }
+      }
+    }
+
+
+  }
+
+  img {
+    width: dpx(200);
+  }
+
+  p {
+    font-size: 1.2em;
+    font-weight: 500;
+  }
+
+  .buttons {
+    @include flex-center-all;
+    gap: dpx(25);
+    margin-top: dpx(15);
+
+    button {
+      padding: dpx(10) dpx(40);
+      border-radius: dpx(25);
+      font-size: 1.2em;
+      font-weight: 600;
+      font-family: "Montserrat", serif;
+    }
+
+    .yes {
+      background-color: #957047;
+      color: #fff;
+      transition: transform 0.5s ease-in-out;
+
+      &:hover {
+        transform: scale(1.2);
+      }
+    }
+
+    .no {
+      transition: transform 0.5s ease-in-out;
+      background-color: #c8c8c8;
+    }
+
+    .right {
+      transform: translate(dpx(120), dpx(40));
+    }
+
+    .down {
+      transform: translate(dpx(-60), dpx(100));
+    }
+
+    .up {
+      transform: translate(dpx(20), dpx(-50));
+    }
+
+    .left {
+      transform: translate(dpx(-120), dpx(10));
+    }
+
+  }
+}

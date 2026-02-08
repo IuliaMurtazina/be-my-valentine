@@ -1,0 +1,54 @@
+.content {
+  @include flex-vert-center-all;
+  gap: dpx(50);
+  position: relative;
+  z-index: 5;
+
+  h1 {
+    font-size: 2.2em;
+  }
+
+  img {
+    width: dpx(600);
+  }
+
+  button {
+    background-color: #fff;
+    padding: dpx(10) dpx(40);
+    border-radius: dpx(25);
+    font-size: 1.2em;
+    font-weight: 600;
+    font-family: "Montserrat", serif;
+    transition: transform 0.5s ease-in-out;
+    animation: myAnim 2s ease 0s infinite normal forwards;
+
+    @keyframes myAnim {
+
+      0%,
+      100% {
+        animation-timing-function: ease-out;
+        transform: scale(1);
+        transform-origin: center center;
+      }
+
+      25% {
+        animation-timing-function: ease-in;
+        transform: scale(0.91);
+      }
+
+      50% {
+        animation-timing-function: ease-out;
+        transform: scale(0.98);
+      }
+
+      75% {
+        animation-timing-function: ease-in;
+        transform: scale(0.87);
+      }
+    }
+
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
+}

@@ -1,0 +1,56 @@
+$desktop-width: 1536; // Ширина макета для десктопа
+$mobile-width: 375; // Ширина макета для мобильных устройств
+
+// Функция для перевода пикселей в vw для десктопа
+@function dpx($px) {
+  @return calc($px / $desktop-width) * 100vw;
+}
+
+// Функция для перевода пикселей в vw для мобильных устройств
+@function mpx($px) {
+  @return calc($px / $mobile-width) * 100vw;
+}
+
+
+// COLORS
+// $color-main-grey: rgb(84, 84, 84);
+// $background-main: #fcf8f9;
+// $color-primary: #f2cab0;
+// $color-primary-bg: #f2cab015;
+
+
+// MIXINS 
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+}
+
+@mixin flex-center-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-vert {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-vert-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@mixin flex-vert-center-all {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+ 
+
+// BREAKPOINTS
+
+$tablet: 768px;

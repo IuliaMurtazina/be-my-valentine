@@ -1,0 +1,125 @@
+.content {
+  @include flex-vert-center-all;
+  gap: dpx(50);
+  position: relative;
+  z-index: 5;
+
+  .title {
+    @include flex-vert-center-all;
+    gap: dpx(15);
+
+    position: relative;
+
+    &.yes {
+
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        background: url(../../../public/images/1f496.png);
+        width: dpx(60);
+        height: dpx(60);
+        background-size: contain;
+        display: block;
+        animation: myAnim 2s ease 0s infinite normal forwards;
+      }
+
+      &::before {
+        left: dpx(-100);
+      }
+
+      &::after {
+        right: dpx(-100);
+      }
+
+      h1,
+      h2 {
+        animation: myAnim2 2s ease 0s infinite normal forwards;
+      }
+    }
+  }
+
+  h1 {
+    font-size: 2.5em;
+  }
+
+  h2 {
+    font-size: 1.8em;
+  }
+
+  .photos {
+    @include flex-center;
+    gap: dpx(30);
+
+    &.yes {
+      img {
+        animation: myAnim3 2s ease 0s infinite normal forwards;
+      }
+    }
+
+    img {
+      width: dpx(240);
+      height: dpx(300);
+      object-fit: cover;
+      border: dpx(4) solid #fff;
+      border-radius: dpx(15);
+      box-shadow: 0 dpx(5) dpx(20) dpx(5) #00000050;
+    }
+  }
+}
+
+@keyframes myAnim {
+  0% {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(.9);
+  }
+
+  80% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+}
+
+@keyframes myAnim2 {
+
+  0%,
+  100% {
+    transform: translateX(dpx(-2)) rotate(-1.8deg);
+  }
+
+  25% {
+    transform: translateX(dpx(3)) rotate(3.6deg);
+  }
+
+  50% {
+    transform: translateX(dpx(-3)) rotate(-4.2deg);
+  }
+
+  75% {
+    transform: translateX(dpx(3)) rotate(3deg);
+  }
+}
+
+@keyframes myAnim3 {
+  0% {
+    transform: scale(0.9);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(0.9);
+  }
+}

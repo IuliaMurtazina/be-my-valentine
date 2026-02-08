@@ -1,0 +1,157 @@
+@import './variables.scss';
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body>* {
+  font-family: "Montserrat", serif;
+  font-size: dpx(18);
+  font-weight: 400;
+
+  @media screen and (max-width: $tablet) {
+    font-size: mpx(16);
+  }
+}
+
+button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.page {
+  background-image: linear-gradient(to right bottom, #c9a06b, #bd9564, #a27b4e, #7e5e39, #71502f);
+  height: 100vh;
+  @include flex-center-all;
+}
+
+
+.rain-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.emoji-rain {
+  position: absolute;
+  top: dpx(-50);
+  opacity: 0.7;
+  animation: fall linear infinite;
+  width: dpx(50) !important;
+}
+
+/* Первый ряд - медленно и плавно */
+.emoji-rain:nth-child(1) {
+  left: 10%;
+  animation: fall1 4s linear 0s infinite;
+  /* 8 секунд */
+}
+
+.emoji-rain:nth-child(2) {
+  left: 25%;
+  animation: fall2 5s linear 1s infinite;
+  /* задержка 1.5с */
+}
+
+.emoji-rain:nth-child(3) {
+  left: 40%;
+  animation: fall3 6s linear 2s infinite;
+  /* задержка 3с */
+}
+
+.emoji-rain:nth-child(4) {
+  left: 60%;
+  animation: fall4 5.5s linear 3s infinite;
+  /* задержка 4.5с */
+}
+
+.emoji-rain:nth-child(5) {
+  left: 80%;
+  animation: fall5 5.5s linear 4s infinite;
+  /* задержка 6с */
+}
+
+/* Второй ряд - начинаются пока первые падают */
+.emoji-rain:nth-child(6) {
+  left: 5%;
+  animation: fall2 6.2s linear 1.5s infinite;
+  /* задержка 2.5с */
+}
+
+.emoji-rain:nth-child(7) {
+  left: 20%;
+  animation: fall1 5.8s linear 2.5s infinite;
+  /* задержка 4с */
+}
+
+.emoji-rain:nth-child(8) {
+  left: 35%;
+  animation: fall3 6.3s linear 3.5s infinite;
+  /* задержка 5.5с */
+}
+
+.emoji-rain:nth-child(9) {
+  left: 65%;
+  animation: fall4 6s linear 4.5s infinite;
+  /* задержка 7с */
+}
+
+.emoji-rain:nth-child(10) {
+  left: 90%;
+  animation: fall5 6.8s linear 5.5s infinite;
+  /* задержка 8.5с */
+}
+
+/* Разное вращение для каждого */
+@keyframes fall1 {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fall2 {
+  to {
+    transform: translateY(100vh) rotate(-360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fall3 {
+  to {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fall4 {
+  to {
+    transform: translateY(100vh) rotate(-180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fall5 {
+  to {
+    transform: translateY(100vh) rotate(540deg);
+    opacity: 0;
+  }
+}
